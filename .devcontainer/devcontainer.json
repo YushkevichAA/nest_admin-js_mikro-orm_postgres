@@ -9,7 +9,7 @@
   // "features": {},
 
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
-  "forwardPorts": [3000],
+  "forwardPorts": [3000, "db:5432", 5000],
 
   // Use 'postCreateCommand' to run commands after the container is created.
   // "postCreateCommand": "yarn install",
@@ -17,9 +17,30 @@
   // Configure tool-specific properties.
   "customizations": {
     "vscode": {
-      "extensions": ["streetsidesoftware.code-spell-checker"]
+      // Настройки VS Code, которые применяются в контейнере
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+      },
+
+      // Расширения для автоматической установки
+      "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"]
     }
-  }
+  },
+
+  "portsAttributes": {
+    "3000": {
+      "label": "Application",
+      "onAutoForward": "notify"
+    }
+  },
+
+  "containerEnv": {
+    "NODE_ENV": "development",
+    "PORT": "3000",
+    "DATABASE_HOST": "host.docker.internal"
+  },
+  "runArgs": ["--add-host=host.docker.internal:host-gateway"]
   // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
   // "remoteUser": "root"
 }

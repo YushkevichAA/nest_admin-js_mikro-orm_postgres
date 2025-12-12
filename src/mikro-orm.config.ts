@@ -10,8 +10,8 @@ const config: Options = {
 
   user: 'admin',
   password: 'qwerty',
-  dbName: 'postgres',
-  host: 'localhost',
+  dbName: 'test_db',
+  host: process.env.DATABASE_HOST || '',
   port: 5432,
 
   // we will use the ts-morph reflection, an alternative to the default reflect-metadata provider
@@ -22,4 +22,3 @@ const config: Options = {
 };
 
 export default config;
-
