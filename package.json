@@ -20,6 +20,7 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
+    "@adminjs/express": "^6.1.1",
     "@adminjs/mikroorm": "^4.1.0",
     "@adminjs/nestjs": "^7.0.0",
     "@mikro-orm/core": "^6.6.2",
@@ -33,6 +34,9 @@
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/swagger": "^11.2.3",
     "adminjs": "^7.8.17",
+    "dotenv": "^17.2.3",
+    "express-formidable": "^1.2.0",
+    "express-session": "^1.18.2",
     "install": "^0.13.0",
     "npm": "^11.7.0",
     "reflect-metadata": "^0.2.2",

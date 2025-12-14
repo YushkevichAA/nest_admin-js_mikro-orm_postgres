@@ -8,11 +8,11 @@ const config: Options = {
   entities: ['dist/**/*.entity.js'],
   entitiesTs: ['src/**/*.entity.ts'],
 
-  user: 'admin',
-  password: 'qwerty',
-  dbName: 'test_db',
+  user: process.env.DATABASE_USER,
+  password: process.env.DATABASE_PASSWORD,
+  dbName: process.env.DATABASE_NAME,
   host: process.env.DATABASE_HOST || '',
-  port: 5432,
+  port: +process.env.DATABASE_PORT,
 
   // we will use the ts-morph reflection, an alternative to the default reflect-metadata provider
   // check the documentation for their differences: https://mikro-orm.io/docs/metadata-providers

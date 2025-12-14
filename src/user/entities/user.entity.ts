@@ -1,10 +1,10 @@
-import { Entity, PrimaryKey, Property } from '@mikro-orm/core';
+import { Entity, EntityRepositoryType, Property } from '@mikro-orm/core';
 import { BaseEntity } from './../../common/entities/base.entity';
+import { UserRepository } from '../user.repository';
 
-@Entity()
+@Entity({ repository: () => UserRepository })
 export class User extends BaseEntity {
-  @PrimaryKey()
-  id!: number;
+  [EntityRepositoryType]?: UserRepository;
 
   @Property()
   fullName!: string;
@@ -14,4 +14,11 @@ export class User extends BaseEntity {
 
   @Property()
   password!: string;
+
+  constructor(fullName: string, email: string, password: string) {
+    super();
+    this.fullName = fullName;
+    this.email = email;
+    this.password = password;
+  }
 }
